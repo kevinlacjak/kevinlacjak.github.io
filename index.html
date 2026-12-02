@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Lacjak | Engineer for props, kinetic art and installations</title>
+<meta name="description" content="Kevin Lacjak is a mechanical engineer who builds kinetic art, interactive installations and props, from first sketch to opening night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#d3d6cc;--ink:#15171d;--cobalt:#2b3fd9;--tape:#e9c94b;--chalk:#f1efe6;--rose:#d9a5a0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:1.15rem/1.6 'Newsreader',Georgia,serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.d{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.9}
+.hand{font-family:'Reenie Beanie',cursive;font-size:1.7rem;line-height:1}
+.wrap{padding:0 clamp(1.2rem,5vw,4.5rem)}
+/* tape label */
+.tape{display:inline-block;background:var(--tape);padding:.15rem .9rem .25rem;transform:rotate(var(--r,-2deg));clip-path:polygon(0 8%,3% 0,6% 10%,100% 0,97% 50%,100% 100%,4% 92%,0 100%,2% 50%);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:baseline;padding:1.2rem clamp(1.2rem,5vw,4.5rem);font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:1rem}
+nav div{display:flex;gap:1.6rem}@media(max-width:600px){nav{font-size:.9rem}nav div{gap:.9rem}}
+nav a{text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--cobalt)}
+/* hero */
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:0 1rem;padding-top:2rem;padding-bottom:5rem;position:relative}
+.hero h1{grid-column:1/9;grid-row:1;font-size:clamp(4.4rem,14vw,13rem);margin-left:-.05em}
+.hero h1 span{display:block}
+.hero h1 span+span{margin-left:12%;color:var(--cobalt)}
+.hero figure{grid-column:8/13;grid-row:1/3;align-self:start;margin-top:2.5rem;transform:rotate(2.2deg);position:relative;z-index:2}
+.hero figure img{width:100%;border:10px solid var(--chalk);box-shadow:6px 10px 0 rgba(21,23,29,.18)}
+.hero figure .tape{position:absolute;top:-1.1rem;left:18%;--r:-6deg;font-size:1.6rem}
+.hero .lede{grid-column:2/8;grid-row:2;font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1.2;margin-top:2.5rem;max-width:26ch}
+.hero .lede em{font-style:italic}
+.hero .note{grid-column:2/6;grid-row:3;margin-top:2rem;transform:rotate(-2deg)}
+.hero .note svg{width:70px;vertical-align:middle;margin-left:.4rem}
+@media(prefers-reduced-motion:no-preference){.hero .tape{animation:slap .5s .3s cubic-bezier(.3,1.6,.5,1) both}@keyframes slap{from{transform:scale(2.2) rotate(20deg);opacity:0}}}
+/* projects */
+.proj{position:relative;margin:8rem 0 0;display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.proj h2{font-size:clamp(2.6rem,6vw,5.6rem)}
+.proj .meta{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:1rem;margin-top:.9rem}
+.proj p{max-width:46ch;margin-top:1.2rem}
+.proj p+p{margin-top:.8rem}
+.ph{align-self:start;position:relative;background:var(--chalk);padding:8px;box-shadow:5px 8px 0 rgba(21,23,29,.16);transform:rotate(var(--r,0deg))}
+.ph figcaption{font-family:'Reenie Beanie',cursive;font-size:1.45rem;line-height:1;padding:.5rem .2rem 0}
+.ph.dark{background:var(--ink)}.ph.dark figcaption{color:var(--chalk)}
+.ph img{width:100%;height:auto;object-fit:cover}
+/* campanas */
+.c1 .txt{grid-column:1/6;grid-row:1}
+.c1 .a{grid-column:6/13;grid-row:1/3;--r:-1.2deg;margin-top:3rem}
+.c1 .b{grid-column:2/5;grid-row:2;--r:2.5deg;margin-top:1.5rem}
+.c1 .c{grid-column:5/8;grid-row:3;--r:-2deg;margin-top:-2rem;z-index:2}
+.c1 .d2{grid-column:9/13;grid-row:3;--r:1.5deg;margin-top:1rem}
+/* baja */
+.bj{background:var(--ink);color:var(--chalk);margin:8rem 0 0;padding:6rem 0 7rem;clip-path:polygon(0 3%,100% 0,100% 97%,0 100%)}
+.bj .proj{margin-top:0}
+.bj .tape{color:var(--ink)}
+.bj .txt{grid-column:7/13;grid-row:1}
+.bj .a{grid-column:1/7;grid-row:1/3;--r:-1.5deg}
+.bj .b{grid-column:8/12;grid-row:2;--r:2deg;margin-top:2rem}
+.bj .c{grid-column:1/7;grid-row:2;--r:1deg;margin-top:1rem}
+.bj .e{grid-column:3/10;grid-row:3;--r:-1.5deg;margin-top:1rem;background:#fff}.bj .e figcaption{color:var(--ink)}
+.bj .e img{object-fit:contain}
+.bj .meta{color:var(--rose)}
+/* tesseract */
+.t1 .txt{grid-column:2/7;grid-row:1}
+.t1 .a{grid-column:7/13;grid-row:1/3;--r:1.5deg}
+.t1 .b{grid-column:1/4;grid-row:2;--r:-3deg;margin-top:2rem}
+.t1 .c{grid-column:4/7;grid-row:2;--r:2deg;margin-top:3.5rem}
+/* rc */
+.r1 .txt{grid-column:8/13;grid-row:1;align-self:start}
+.r1 .a{grid-column:1/8;grid-row:1/3;--r:-1deg}
+.r1 .b{grid-column:9/13;grid-row:2;--r:3deg;margin-top:1rem;align-self:start}
+/* penny + hurtbox */
+.p1 .a{grid-column:1/6;grid-row:1/4;--r:-1.5deg;padding:12px 12px 8px;margin-top:1rem}
+.p1 .a img{aspect-ratio:3/4}
+.p1 .txt{grid-column:7/13;grid-row:1}
+.p1 .b{grid-column:7/10;grid-row:2;--r:2.5deg;margin-top:1.5rem}
+.p1 .c{grid-column:10/13;grid-row:2;--r:-2deg;margin-top:3rem}
+.h1 .txt{grid-column:1/6;grid-row:1}
+.h1 .a{grid-column:6/13;grid-row:1/3;--r:1.2deg;margin-top:2rem}
+.h1 .b{grid-column:2/6;grid-row:2;--r:-2.5deg;margin-top:1rem}
+.h1 .c{grid-column:1/5;grid-row:3;--r:1.5deg;margin-top:1rem}
+.h1 .e{grid-column:6/10;grid-row:3;--r:-1deg;margin-top:-1rem}
+.watch{display:inline-block;margin-top:1.4rem;font-size:1.7rem;text-decoration:none;--r:1.5deg}
+.watch:hover{transform:rotate(-2deg) scale(1.06)}
+/* video shelf */
+.shelf{margin-top:9rem}
+.shelf>h2{font-size:clamp(2.6rem,7vw,6rem);max-width:10ch}
+.reel{display:grid;grid-template-columns:repeat(12,1fr);gap:3rem 1rem;margin-top:3rem}
+.v{display:block;text-decoration:none;position:relative;transform:rotate(var(--r,0deg))}
+.v .ph{padding:8px 8px 1rem}
+.v .th{aspect-ratio:16/9;background:var(--cobalt);overflow:hidden;position:relative}
+.v .th::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;margin:-22px 0 0 -14px;border-left:38px solid var(--chalk);border-top:22px solid transparent;border-bottom:22px solid transparent;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.3));pointer-events:none}.v .th img{position:relative;z-index:0;filter:saturate(.85);transition:transform .4s}
+.v:hover .th img{transform:scale(1.05)}
+.v .tape{position:absolute;top:-.9rem;right:8%;z-index:3;font-size:1.35rem}
+.v h3{font-size:2.1rem;margin:1rem .3rem .3rem}
+.v p{font-size:1.05rem;line-height:1.45;margin:0 .3rem;max-width:36ch}
+.v3{grid-column:1/7;--r:1.2deg}.v4{grid-column:8/13;--r:-1.6deg;margin-top:3rem}
+/* about */
+.about{margin-top:9rem;display:grid;grid-template-columns:repeat(12,1fr);gap:2rem 1rem}
+.about h2{grid-column:1/6;font-size:clamp(2.6rem,6vw,5rem)}
+.about .col{grid-column:7/13}
+.about .col p+p{margin-top:1rem}
+.about dl{grid-column:2/13;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem 2.5rem;margin-top:1rem;padding-top:1.5rem;border-top:3px solid var(--ink)}
+.about dt{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.15rem}
+.about dd{font-size:1.02rem;line-height:1.45}
+/* contact */
+footer{margin-top:9rem;background:var(--cobalt);color:var(--chalk);padding:6rem 0 3rem;clip-path:polygon(0 6%,100% 0,100% 100%,0 100%)}
+footer h2{font-size:clamp(3.2rem,11vw,10rem)}
+footer .lines{display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;margin-top:2.5rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:1.3rem}
+footer a{text-decoration-thickness:2px;text-underline-offset:5px}
+footer small{display:block;margin-top:4rem;opacity:.75;font-size:.95rem}
+@media(max-width:800px){
+ .hero{display:block}.hero figure{margin:2rem 0 0 18%}.hero .note{margin-top:2rem}
+ .proj,.reel,.about{display:flex;flex-direction:column;gap:2rem}
+ .proj>*,.reel>*{margin-top:0!important}.proj .ph,.v{width:92%}.proj .ph:nth-of-type(even),.v:nth-child(even){align-self:flex-end}
+ .about dl{margin-top:0}.bj{clip-path:polygon(0 1%,100% 0,100% 99%,0 100%)}
+}
+</style>
+</head>
+<body>
+<nav><a href="#top"><b>K. Lacjak</b></a><div><a href="#work">Work</a><a href="#video">On video</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero wrap" id="top">
+ <h1 class="d"><span>Kevin</span><span>Lacjak</span></h1>
+ <figure><img src="images/campanas-DSC_0845.jpg" alt="Kevin on a ladder wiring the Campanas de Agua installation in a gallery" width="1800" height="1205"><span class="tape hand">me, mid-install</span></figure>
+ <p class="lede">I’m a mechanical engineer who builds <em>kinetic art, interactive pieces and props</em>, and keeps them running on opening night.</p>
+ <p class="note hand">scroll for the mess, the motors and the good bits<svg viewBox="0 0 70 40" fill="none" stroke="#15171d" stroke-width="2.5" stroke-linecap="round"><path d="M3 8c20 2 40 6 52 24M55 32l-14-3M55 32l3-14"/></svg></p>
+</header>
+
+<main class="wrap" id="work">
+
+<section class="proj c1">
+ <div class="txt"><span class="tape hand" style="--r:-3deg">kinetic art</span>
+ <h2 class="d" style="margin-top:1rem">Campanas de Agua</h2>
+ <p class="meta">Installation for artist Clemente McKay · Denver · Arduino, 12V DC motors</p>
+ <p>The artist sculpted four giant bells with whistles hidden inside. Lower them into water and the trapped air sings out. He needed an engineer to raise and lower them automatically, and he needed it in a month.</p>
+ <p>I built the lifts from four DC motors, two motor drivers and an Arduino, with a screw-terminal shield so connections could be swapped fast. Almost everything I assumed turned out wrong. Timed runs drifted, so I rigged limit switches. The 3D printed mounts snapped, so I drilled straight into the wooden frame. Power ran short, so the bells move two at a time. I kept prototyping at the gallery every night, then drove down to fix whatever broke during the run.</p></div>
+ <figure class="ph a"><img src="images/campanas-DSC_0481.jpg" alt="Close-up of Kevin tightening a motor connection" width="1800" height="1205" loading="lazy"><figcaption>prototyping on site</figcaption></figure>
+ <figure class="ph b"><img src="images/campanas-DSC_0548.jpg" alt="Hands on the Arduino and motor drivers wired to the frame" width="1800" height="1205" loading="lazy" style="aspect-ratio:1"><figcaption>the screw shield earned its keep</figcaption></figure>
+ <figure class="ph c"><img src="images/campanas-DSC_0531.jpg" alt="Kevin reaching up to wire a motor on the steel frame" width="1800" height="1205" loading="lazy" style="aspect-ratio:3/4"></figure>
+ <figure class="ph d2"><img src="images/campanas-cropenedit.jpg" alt="Kevin on a ladder programming above the water trough with the bells below" width="896" height="1195" loading="lazy" style="aspect-ratio:4/5"><figcaption>bells in the trough, me on the ladder</figcaption></figure>
+</section>
+</main>
+
+<section class="bj"><div class="wrap"><div class="proj">
+ <div class="txt"><span class="tape hand" style="--r:2deg">drivetrain + manufacturing lead</span>
+ <h2 class="d" style="margin-top:1rem">The Baja gearbox</h2>
+ <p class="meta">CU Boulder Baja SAE senior design, 2025 · SolidWorks, manual mill and lathe</p>
+ <p>Our team built a single-seat off-road car from scratch each year. I redesigned the drivetrain from chain to gears, and took on the 90-degree spiral bevel transfer case myself.</p>
+ <p>My first design was a CNC clamshell, but the school had one CNC machine for the whole class. So I redrew the gearbox to be made entirely on manual mills and lathes, which meant we could cut parts whenever the shop lights were on. In the second semester I ran the build schedule on a Gantt chart and chased welding, vendors and machining until we rolled to the start line early. We got the checkered flag.</p></div>
+ <figure class="ph dark a"><img src="images/baja-teamPhoto.jpg" alt="The CU Baja SAE team posing around the finished car" width="1280" height="960" loading="lazy"><figcaption>the whole crew, finished car</figcaption></figure>
+ <figure class="ph dark b"><img src="images/baja-car.jpg" alt="Driver seated in the finished yellow Baja car at competition" width="581" height="775" loading="lazy" style="aspect-ratio:3/4"><figcaption>at competition</figcaption></figure>
+ <figure class="ph dark c"><img src="images/baja-weldingCar.jpg" alt="Team members working on the bare chassis in the shop" width="1033" height="775" loading="lazy"><figcaption>chassis on the table, shop night</figcaption></figure>
+ <figure class="ph e"><img src="images/baja-sectionTC.jpg" alt="Section view CAD of the spiral bevel transfer case" width="1280" height="830" loading="lazy"><figcaption>transfer case, section view</figcaption></figure>
+</div></div></section>
+
+<main class="wrap">
+<section class="proj t1">
+ <div class="txt"><span class="tape hand" style="--r:-2deg">interactive art</span>
+ <h2 class="d" style="margin-top:1rem">Reflecting Tesseract</h2>
+ <p class="meta">Art and Engineering class final · acrylic, mirror film, Arduino, NeoPixels</p>
+ <p>A cube inside a cube, the way a tesseract is drawn, built from acrylic sheets coated in two-way mirror film. Every panel bounces light into the next, so each section falls away into infinite depth. At the center, four NeoPixel arrays are driven by an Arduino.</p>
+ <p>Four button consoles, one per side, let four people play the light together. I planned a Simon-says game that would collapse into shouting. The semester ended first, so the lights respond to touch and the game is still waiting for me.</p></div>
+ <figure class="ph dark a"><img src="images/tesseract-IMG_0056.jpg" alt="Glowing blue mirrored cube in a dark room" width="1800" height="1350" loading="lazy"><figcaption>lights off, depth on</figcaption></figure>
+ <figure class="ph b"><img src="images/tesseract-20221204_131606.jpg" alt="Tesseract cube lit blue beside a wooden button console" width="1350" height="1800" loading="lazy" style="aspect-ratio:3/4"><figcaption>one of four consoles</figcaption></figure>
+ <figure class="ph c"><img src="images/tesseract-IMG_0061.jpg" alt="Cardboard mockups of the cube and consoles on a long table" width="1350" height="1800" loading="lazy" style="aspect-ratio:3/4"><figcaption>cardboard first</figcaption></figure>
+</section>
+
+<section class="proj r1">
+ <div class="txt"><span class="tape hand" style="--r:2.5deg">scale model, still in progress</span>
+ <h2 class="d" style="margin-top:1rem">RC Baja, 1:10</h2>
+ <p class="meta">Polystyrene rod chassis · 3D printed drivetrain</p>
+ <p>Every year our Baja car is cut up and sold for scrap, so I decided to save one. I scaled the shop drawings to 1:10 and rebuilt the chassis from polystyrene rod, using 3D printed molds, a heat gun and plastic cement.</p>
+ <p>Then I learned that a 1:10 RC car is bigger than a 1:10 Baja car, so none of the off-the-shelf gearboxes fit. I designed and printed my own. A two-month project became a year, and rear wheel drive finally works. Paint and detail come next.</p></div>
+ <figure class="ph a"><img src="images/rc-PXL_20261006_173731981.jpg" alt="White 1:10 scale Baja car chassis with printed orange parts" width="1800" height="1350" loading="lazy"><figcaption>the car that outlived the car</figcaption></figure>
+ <figure class="ph b"><img src="images/rc-PXL_20261006_173753549.jpg" alt="Rear three-quarter view of the scale model" width="1800" height="1350" loading="lazy" style="aspect-ratio:4/3"></figure>
+</section>
+
+<section class="proj p1">
+ <figure class="ph a"><img src="images/penny-PXL_20240523_002307549.jpg" alt="The finished black Penny Press cabinet with a plaque on the front and a touchscreen showing force readings" width="1350" height="1800" loading="lazy"><figcaption>finished, plaque and all</figcaption></figure>
+ <div class="txt"><span class="tape hand" style="--r:2deg">Open Sauce 2024</span>
+ <h2 class="d" style="margin-top:1rem">Penny Press</h2>
+ <p class="meta">Independent study with a CU Boulder manufacturing professor · cold rolling, welding, Raspberry Pi</p>
+ <p>My girlfriend and I collect squished pennies everywhere we go. After a manufacturing class on cold rolling, I wanted to build our own press. My professor and I trimmed the idea down to something I could finish in a semester.</p>
+ <p>It runs on a Pepe Tools jewelry mill with two load cells between the rollers, so a screen shows how hard each penny gets squeezed. A local laser engraver cut my four designs into the rollers for cheap, just because he liked the idea. I cut and welded the frame, the machine shop made the covers, and SendCutSend made the coin drop. Open Sauce accepted it for 2024.</p>
+ <a class="tape hand watch" href="https://www.youtube.com/watch?v=zTTbzoYQAMc" target="_blank" rel="noopener">watch the build on YouTube</a></div>
+ <figure class="ph b"><img src="images/penny-PXL_20240405_181208263.jpg" alt="Bare welded steel frame of the penny press" width="1350" height="1800" loading="lazy" style="aspect-ratio:3/4"><figcaption>frame, freshly welded</figcaption></figure>
+ <figure class="ph c"><img src="images/penny-PXL_20240428_183602977.jpg" alt="Steel frame with rollers and crank mounted" width="1800" height="1350" loading="lazy" style="aspect-ratio:3/4;object-position:55% 50%"><figcaption>rollers in, crank on</figcaption></figure>
+</section>
+
+<section class="proj h1">
+ <div class="txt"><span class="tape hand" style="--r:-2deg">Open Sauce 2025</span>
+ <h2 class="d" style="margin-top:1rem">Hurtbox 360</h2>
+ <p class="meta">Arcade cabinet · routers and saws, 3D printed enclosures, Raspberry Pi, serial control</p>
+ <p>A year after the Penny Press, I needed something new to bring to Open Sauce. The Pain Station at a games museum in Germany inspired it: a hardcore pong where whoever misses gets punished with heat, shock or a whip, and whoever pulls a hand off the platform first loses.</p>
+ <p>I taught myself routers and circular saws to build the cabinet, then printed enclosures for the electronics, buttons and whip. My college roommate, an electrical engineer, designed the tasing circuit, and a game designer friend wrote pong for the Raspberry Pi, talking over serial to every peripheral.</p>
+ <a class="tape hand watch" href="https://www.youtube.com/watch?v=1zL8xWEr5sM" target="_blank" rel="noopener">watch the build on YouTube</a></div>
+ <figure class="ph dark a" style="background:var(--ink)"><img src="images/hurtbox-PXL_20250719_161327750.jpg" alt="Two players with hands on the Hurtbox 360 cabinet at Open Sauce" width="1800" height="1350" loading="lazy"><figcaption style="color:var(--chalk)">players at Open Sauce</figcaption></figure>
+ <figure class="ph b"><img src="images/hurtbox-PXL_20250624_024018246.jpg" alt="Finished black Hurtbox 360 cabinet with the pong screen and green buttons" width="1800" height="1350" loading="lazy" style="aspect-ratio:1"><figcaption>the finished cabinet</figcaption></figure>
+ <figure class="ph c"><img src="images/hurtbox-PXL_20250527_231027420.jpg" alt="Cabinet being painted black in the shop" width="1800" height="1350" loading="lazy"><figcaption>painting the cabinet</figcaption></figure>
+ <figure class="ph e"><img src="images/hurtbox-PXL_20250720_214022960.jpg" alt="The Hurtbox 360 team smiling beside the cabinet" width="1800" height="1350" loading="lazy"><figcaption>the crew</figcaption></figure>
+</section>
+
+<section class="shelf" id="video">
+ <h2 class="d">More made to be filmed</h2>
+ <p style="max-width:40ch;margin-top:1.2rem">Two more builds, filmed from first cut to finish, including the parts that went wrong.</p>
+ <div class="reel">
+  <a class="v v3" href="https://youtu.be/rfxZcihVzFE" target="_blank" rel="noopener"><span class="tape hand" style="--r:-2deg">Halloween project</span><div class="ph"><div class="th"><img src="https://img.youtube.com/vi/rfxZcihVzFE/hqdefault.jpg" alt="" loading="lazy"></div><h3 class="d">Nerd Gun Launcher</h3><p>A 3D printed launcher that fires entire boxes of Nerds candy, made for no reason except that I could. Watch the build</p></div></a>
+  <a class="v v4" href="https://www.youtube.com/watch?v=Rhht4TXLHwc" target="_blank" rel="noopener"><span class="tape hand" style="--r:2deg">first time welding solo</span><div class="ph"><div class="th"><img src="https://img.youtube.com/vi/Rhht4TXLHwc/hqdefault.jpg" alt="" loading="lazy"></div><h3 class="d">Floating Table</h3><p>My teammates did most of the welding on senior design, so I taught myself MIG at the makerspace and built a classic floating table. Watch the build</p></div></a>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <h2 class="d">The person behind the sketches</h2>
+ <div class="col"><p>I studied mechanical engineering at CU Boulder (3.7 GPA) and ran the fabrication shop there, training more than 50 students on mills, lathes and CNC machines.</p>
+ <p>I like the point where an artist’s idea meets a motor that won’t spin: choosing materials, making it reliable, and making it easy to fix. These days I’m a product engineer at Barber-Nichols, and I spend nights and weekends building props and machines.</p></div>
+ <dl>
+  <div><dt>Make</dt><dd>SolidWorks and Creo, manual mill and lathe, 2-axis CNC, MIG welding, 3D printing for 10 years</dd></div>
+  <div><dt>Control</dt><dd>Arduino, Raspberry Pi, LabVIEW, motor drivers, sensors, NeoPixels</dd></div>
+  <div><dt>Work</dt><dd>Barber-Nichols, Product Engineer. Medtronic, Engineering Lab Technician. Knudson Manufacturing, Engineering Intern.</dd></div>
+  <div><dt>Credentials</dt><dd>Passed the FE exam, 2025. SolidWorks CSWA, 2022. Open Sauce exhibitor, 2024 and 2025.</dd></div>
+ </dl>
+</section>
+</main>
+
+<footer id="contact"><div class="wrap">
+ <h2 class="d">Got something strange to build?</h2>
+ <div class="lines"><a href="mailto:kevin.m.lacjak@gmail.com">kevin.m.lacjak@gmail.com</a><a href="tel:+17205141176">720.514.1176</a><a href="https://linkedin.com/in/kevinlacjak" target="_blank" rel="noopener">LinkedIn</a><a href="Kevin-Lacjak-Resume.pdf">Resume (PDF)</a></div>
+ <small>Based in Colorado. References available on request.</small>
+</div></footer>
+</body>
+</html>
